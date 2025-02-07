@@ -1,0 +1,91 @@
+[alias]
+  a = "!git status --short | peco | awk '{print $2}' | xargs git add"
+  amend = "commit --amend -m"
+  ba = "branch -a"
+  bm = "branch --merged"
+  bn = "branch --no-merged"
+  br = "branch"
+  ca = "commit -a"
+  ci = "commit"
+  co = "checkout"
+  d = "diff"
+  dat = "show --no-patch --no-notes --pretty='%cd'"
+  fa = "fetch --all"
+  lg = "log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''     %C(black)%s%C(reset) %C(dimwhite)- %an%C(reset)' --all"
+  llog = "log --graph --name-status --pretty=format:'%C(red)%h %C(reset)(%cd) %C(green)%an %Creset%s %C(yellow)%d%Creset' --date=relative"
+  lol = "log --graph --decorate --oneline"
+  lola = "log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset' --all"
+  pa = "!git remote | xargs -L1 git push --all"
+  pl = "!git pull origin $(git rev-parse --abbrev-ref HEAD)"
+  pln-release = "!'f() { git log '$1' --format=format:'%aE * [ ] %C(auto)%h %Creset%s' | sed 's/[0-9]\\{6,\\}+//g' | sed 's/users.noreply.github.com/quickbase.com/g' | sort | python3 ~/bin/email_sort.py; }; f'"
+  ps = "!git push origin $(git rev-parse --abbrev-ref HEAD)"
+  st = "status"
+
+[branch]
+  autosetuprebase = "always"
+
+[color]
+  branch = "auto"
+  status = "auto"
+  ui = true
+
+[commit]
+  gpgSign = true
+  gpgsign = true
+  template = "~/.git-commit.txt"
+
+[core]
+  autocrlf = "input"
+  commitGraph = true
+  editor = "nvim"
+  excludesfile = "~/.gitignore"
+  ignorecase = false
+  quotepath = false
+
+[credential]
+  helper = "cache --timeout=57600"
+
+[diff "sopsdiffer"]
+  textconv = "sops -d"
+
+[fetch]
+  prune = true
+
+[filter "lfs"]
+  clean = "git-lfs clean -- %f"
+  process = "git-lfs filter-process"
+  required = true
+  smudge = "git-lfs smudge -- %f"
+
+[gc]
+  writeCommitGraph = true
+
+[gpg]
+  format = "ssh"
+
+[init]
+  defaultBranch = "main"
+
+[merge]
+  conflictstyle = "diff3"
+  tool = "vimdiff"
+
+[mergetool]
+  prompt = false
+
+[push]
+  autoSetupRemote = true
+  default = "simple"
+  followTags = true
+
+[receive]
+  advertisePushOptions = true
+  procReceiveRefs = "refs/for"
+
+[tag]
+  gpgSign = true
+
+[user]
+  email = "1261887+dxas90@users.noreply.github.com"
+  name = "Daniel Ramirez"
+  signingKey = "~/.ssh/id_rsa.pub"
