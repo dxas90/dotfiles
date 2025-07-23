@@ -89,3 +89,6 @@
   email = "1261887+dxas90@users.noreply.github.com"
   name = "Daniel Ramirez"
   signingKey = "~/.ssh/id_rsa.pub"
+
+[includeIf "gitdir/i:~/C0D3/PAS/"]
+    path = ~/C0D3/PAS/.gitconfig
