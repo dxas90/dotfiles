@@ -4,9 +4,11 @@ brew bundle --file="${HOME}/.Brewfile"
 {{ end -}}
 {{ if eq .chezmoi.os "linux" -}}
   {{ if (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
-sudo apt update
-sudo apt install -y --no-install-recommends {{ .packages.epam_wsl.apt | join " " }}
   # WSL-specific code
+  {{ $apt := .packages.ubuntu.apt -}}
+  {{ if eq .profile "mape" }}{{ $apt = .packages.mape.apt }}{{ end -}}
+sudo apt update
+sudo apt install -y --no-install-recommends {{ $apt | join " " }}
   {{   else -}}
   {{ if (.chezmoi.osRelease.id | lower | contains "manjaro") -}}
   # Manjaro Linux-specific code

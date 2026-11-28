@@ -1,7 +1,27 @@
+{{- /* Machine Profile: auto-detected, asked once, then remembered (see GLOSSARY.md) */ -}}
+{{- $detected_profile := "personal" -}}
+{{- if eq .chezmoi.hostname "EPBGSOFW0178" -}}
+{{-   $detected_profile = "mape" -}}
+{{- else if eq .chezmoi.username "C5401338" -}}
+{{-   $detected_profile = "pas" -}}
+{{- else if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
+{{-   $detected_profile = "mape" -}}
+{{- end -}}
+{{- $profile := promptChoiceOnce . "profile" "Machine profile 🖥️ " (list "personal" "mape" "pas") $detected_profile -}}
+
+{{- /* Toolset defaults fall back to the pre-rename keys (external_tools, extra_tools) on existing machines */ -}}
+{{- $core_default := true -}}
+{{- if hasKey . "core_toolset" }}{{ $core_default = .core_toolset }}{{ else if hasKey . "external_tools" }}{{ $core_default = .external_tools }}{{ end -}}
+{{- $optional_default := false -}}
+{{- if hasKey . "optional_toolset" }}{{ $optional_default = .optional_toolset }}{{ else if hasKey . "extra_tools" }}{{ $optional_default = .extra_tools }}{{ end -}}
+
 {{- $secrets := promptBool "Do you want to enable secrets 🔐 " false -}}
-{{- $secrets_homelab := promptBool "Are you at home 🛖 " false -}}
-{{- $external_tools := promptBool "Do you want to enable external tools (requires GITHUB_TOKEN) 📌 " true -}}
-{{- $extra_tools := promptBool "Do you want to enable the other extra tools 🗜️ " false -}}
+{{- $secrets_homelab := promptBool "Do you want to enable homelab secrets 🛖 " false -}}
+{{- $core_toolset := promptBool "Do you want to enable the core toolset (requires GITHUB_TOKEN) 📌 " $core_default -}}
+{{- $optional_toolset := false -}}
+{{- if $core_toolset -}}
+{{-   $optional_toolset = promptBool "Do you want to enable the optional toolset 🗜️ " $optional_default -}}
+{{- end -}}
 
 encryption = "age"
 [age] # yubikey 1 and backup
@@ -33,7 +53,8 @@ encryption = "age"
 #  args = ["-f"]
 
 [data]
+  profile = {{ $profile | quote }}
   secrets = {{ $secrets }}
   secrets_homelab = {{ $secrets_homelab }}
-  extra_tools = {{ $extra_tools }}
-  external_tools = {{ $external_tools }}
+  core_toolset = {{ $core_toolset }}
+  optional_toolset = {{ $optional_toolset }}

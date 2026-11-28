@@ -16,11 +16,13 @@
 - `run_onchange_*` → scripts re-run when their content changes
 - `run_once_before_*` → run once before main apply (e.g., key decryption)
 
-**External tools** managed via `.chezmoiexternals/extra-tools.toml`:
-- Downloads latest releases from GitHub automatically
-- Controlled by `external_tools` and `extra_tools` flags in `.chezmoi.toml.tmpl`
-- Includes linkerd, argocd, devspace, talosctl, zoxide, task, etc.
-- Uses `gitHubLatestReleaseAssetURL` template function for dynamic URLs
+**Vocabulary and decisions:** use the terms in `GLOSSARY.md` (Machine Profile, Core/Optional Toolset, Trial Area, Pinned/Floating Tool, …) and read `docs/adr/` before changing how tools or secrets are handled.
+
+**Externals** live flat in `.chezmoiexternals/`, named `<toolset>-<platform>.toml` (chezmoi doesn't support subfolders there, see `docs/adr/0002-*`):
+- `core-any.toml`, `core-linux.toml`, `core-darwin.toml`, `core-repos.toml`, `core-files.toml` — Core Toolset, gated by the `core_toolset` flag (except `core-files`/`core-repos`)
+- `optional.toml` — Optional Toolset, gated by `core_toolset` and `optional_toolset`
+- `checking.toml` — Trial Area for tools being evaluated, gated by `core_toolset`
+- Floating by default via `gitHubLatestReleaseAssetURL`; pinned versions in `.chezmoidata.toml` only by exception (Renovate bumps them)
 
 **Key directories:**
 - `dot_local/bin/` — user executables (9 helper scripts):
@@ -45,9 +47,8 @@
 
 **Three-tier approach** (critical to understand):
 
-1. **Age encryption** (primary): `key.txt.age` holds encrypted age key, decrypted by `run_once_before_decrypt-private-key.sh.tmpl` to `~/.config/chezmoi/key.txt`
-   - Uses Yubikey-based age identity: `age-yubikey-identity-8241d673.txt`
-   - Recipient: `age1yubikey1qtdrpsk4ccyge0us58axjv9ncrenm897540r89fm9zzj6d704vdfq2tgtmd`
+1. **Age encryption** (primary): YubiKey-backed age identities, Primary (`age-yubikey-identity-8241d673.txt`) and Backup (`age-yubikey-identity-b43830ec.txt`); both are recipients in `.chezmoi.toml.tmpl`
+   - The older software key flow (`key.txt` from a Bitwarden attachment) is retired
 
 2. **Password managers** (secret injection):
    - `rbw` (Bitwarden CLI) via `rbwFields` function: `{{ (rbwFields "uuid").FIELD_NAME.value }}`
@@ -260,17 +261,15 @@ WantedBy=default.target
 1. User runs `install.sh` (or shortlink `sh -c "$(curl -L s.5rv.me/d)" | sh`)
 2. Script calls `.install-password-manager.sh` to install `bw` and `rbw`
 3. Script installs chezmoi with `--promptDefaults` or `--prompt` flag
-4. Chezmoi prompts for feature flags: `secrets`, `secrets_homelab`, `external_tools`, `extra_tools`
-5. `run_once_before_decrypt-private-key.sh.tmpl` decrypts age key using Yubikey
-6. `run_onchange_install-packages.sh.tmpl` installs packages based on OS
-7. Templates process with `rbwFields` for Bitwarden or `keepassxc` for KeePassXC
-8. External tools download via `.chezmoiexternals/extra-tools.toml`
+4. Chezmoi detects/asks the Machine Profile (`profile`: personal|mape|pas) and prompts for flags: `secrets`, `secrets_homelab`, `core_toolset`, `optional_toolset`
+5. `.chezmoiscripts/run_onchange_install-packages.sh.tmpl` installs packages based on OS (and profile on WSL)
+6. Templates process with `rbwFields` for Bitwarden or `keepassxc` for KeePassXC
+7. Externals download from `.chezmoiexternals/`
 
 **Key bootstrap files:**
 - `install.sh` → orchestrates bootstrap (calls password manager installer, then chezmoi)
 - `.install-password-manager.sh` → installs bw (Bitwarden CLI) and rbw (alternative)
-- `.chezmoi.toml.tmpl` → prompts for feature flags, configures age encryption
-- `run_once_before_decrypt-private-key.sh.tmpl` → decrypts age key from Yubikey
+- `.chezmoi.toml.tmpl` → detects Machine Profile, prompts for feature flags, configures age encryption
 
 ## Testing Checklist
 
@@ -286,8 +285,8 @@ Before committing changes:
 
 - `.chezmoi.toml.tmpl` — configuration, package lists, feature flags
 - `README.md` — bootstrap instructions, one-liners
-- `run_once_before_decrypt-private-key.sh.tmpl` — age key initialization
-- `run_onchange_install-packages.sh.tmpl` — cross-platform package installer
+- `.chezmoiscripts/run_onchange_install-packages.sh.tmpl` — cross-platform package installer
+- `GLOSSARY.md`, `docs/adr/` — domain vocabulary and recorded decisions
 - `dot_env-secrets.tmpl` — secret injection patterns
 - `private_dot_ssh/config.tmpl` — SSH templating example
 - `dot_local/bin/executable_custom-bw-login` — full script pattern with error handling

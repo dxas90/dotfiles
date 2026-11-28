@@ -1,0 +1,3 @@
+# Bitwarden for template secrets, YubiKey-backed age for encrypted files
+
+Templates read secrets from the **Bitwarden Vault**, mostly through `rbw` (which caches and unlocks via an agent, so `chezmoi apply` doesn't prompt per secret). The **KeePass Database** is a secondary source for a few entries. Files committed encrypted use age with two hardware identities, a **Primary** and a **Backup YubiKey**, so no plaintext private key exists on disk or in Bitwarden. This replaced an earlier software age key fetched from a Bitwarden attachment, now a **Retired Identity**. Switching away from Bitwarden or age would mean touching every secret-bearing template, which is why this is recorded.

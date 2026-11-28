@@ -1,3 +1,4 @@
+{{- if .core_toolset -}} # core_toolset (GitHub API calls need GITHUB_TOKEN)
 {{ if and (eq .chezmoi.os "linux") (ne (env "XDG_SESSION_TYPE") "") -}} # VSCode-linux
 [".local/opt/VSCode"]
   type = "archive"
@@ -47,5 +48,6 @@
   refreshPeriod = "168h"
   path = "qq"
   url = {{ gitHubLatestReleaseAssetURL "JFryy/qq" (printf "qq-*-%s-%s.tar.gz" .chezmoi.os .chezmoi.arch) | quote }}
+{{ end -}} # core_toolset
 
 # ex: ts=4 sw=4 et filetype=toml

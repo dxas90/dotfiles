@@ -1,5 +1,5 @@
-{{- if .external_tools -}} # external_tools
-{{- if .extra_tools -}} # extra_tools
+{{- if .core_toolset -}} # core_toolset
+{{- if .optional_toolset -}} # optional_toolset
 [".linkerd2/bin/linkerd"]
   type = "file"
   refreshPeriod = "168h"
@@ -116,7 +116,7 @@
   type = "file"
   url = '{{ gitHubLatestReleaseAssetURL "loft-sh/vcluster" (printf "vcluster-%s-%s*" .chezmoi.os .chezmoi.arch ) }}'
   executable = true
-{{ end -}} # HERE extra_tools
-{{ end -}} # HERE external_tools
+{{ end -}} # HERE optional_toolset
+{{ end -}} # HERE core_toolset
 
 # ex: ts=4 sw=4 et filetype=toml
