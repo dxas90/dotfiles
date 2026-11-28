@@ -57,3 +57,21 @@ packages:
     - 'python3-pip'
     - 'python3-virtualenv'
     - 'tk-devel'
+  # Ephemeral Machines: no YubiKey, desktop, or password manager, so no keepassxc/pcscd/pinentry/tk
+  ephemeral:
+    apt:
+    - 'bash-completion'
+    - 'coreutils'
+    - 'git'
+    - 'moreutils'
+    - 'pipx'
+    - 'python3-pip'
+    - 'python3-venv'
+    dnf:
+    - 'bash-completion'
+    - 'coreutils'
+    - 'git'
+    - 'moreutils'
+    - 'pipx'
+    - 'python3-pip'
+    - 'python3-virtualenv'
