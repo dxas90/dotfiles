@@ -1,3 +1,4 @@
+{{ if not .ephemeral -}}
 #!/bin/sh
 
 {{ if .core_toolset -}}
@@ -9,3 +10,4 @@
 {{ end -}}
 
 # ex: ts=4 sw=4 et filetype=sh
+{{ end -}}

@@ -7,20 +7,34 @@
 {{- else if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 {{-   $detected_profile = "mape" -}}
 {{- end -}}
-{{- $profile := promptChoiceOnce . "profile" "Machine profile 🖥️ " (list "personal" "mape" "pas") $detected_profile -}}
+{{- /* Ephemeral Machine: Codespace or VS Code devcontainer, set up unattended with secrets forced off.
+       Deliberately not /run/.containerenv or /.dockerenv, which also match distrobox Boxes. */ -}}
+{{- $ephemeral := or (eq (env "CODESPACES") "true") (eq (env "REMOTE_CONTAINERS") "true") -}}
+
+{{- $profile := "personal" -}}
+{{- $secrets := false -}}
+{{- $secrets_homelab := false -}}
+{{- $core_toolset := false -}}
+{{- $optional_toolset := false -}}
+
+{{- if $ephemeral -}}
+{{- /* Core Toolset needs a GitHub token for API rate limits: Codespaces provide one, plain devcontainers usually don't */ -}}
+{{-   $core_toolset = ne (env "GITHUB_TOKEN") "" -}}
+{{- else -}}
+{{-   $profile = promptChoiceOnce . "profile" "Machine profile 🖥️ " (list "personal" "mape" "pas") $detected_profile -}}
 
 {{- /* Toolset defaults fall back to the pre-rename keys (external_tools, extra_tools) on existing machines */ -}}
-{{- $core_default := true -}}
-{{- if hasKey . "core_toolset" }}{{ $core_default = .core_toolset }}{{ else if hasKey . "external_tools" }}{{ $core_default = .external_tools }}{{ end -}}
-{{- $optional_default := false -}}
-{{- if hasKey . "optional_toolset" }}{{ $optional_default = .optional_toolset }}{{ else if hasKey . "extra_tools" }}{{ $optional_default = .extra_tools }}{{ end -}}
+{{-   $core_default := true -}}
+{{-   if hasKey . "core_toolset" }}{{ $core_default = .core_toolset }}{{ else if hasKey . "external_tools" }}{{ $core_default = .external_tools }}{{ end -}}
+{{-   $optional_default := false -}}
+{{-   if hasKey . "optional_toolset" }}{{ $optional_default = .optional_toolset }}{{ else if hasKey . "extra_tools" }}{{ $optional_default = .extra_tools }}{{ end -}}
 
-{{- $secrets := promptBool "Do you want to enable secrets 🔐 " false -}}
-{{- $secrets_homelab := promptBool "Do you want to enable homelab secrets 🛖 " false -}}
-{{- $core_toolset := promptBool "Do you want to enable the core toolset (requires GITHUB_TOKEN) 📌 " $core_default -}}
-{{- $optional_toolset := false -}}
-{{- if $core_toolset -}}
-{{-   $optional_toolset = promptBool "Do you want to enable the optional toolset 🗜️ " $optional_default -}}
+{{-   $secrets = promptBool "Do you want to enable secrets 🔐 " false -}}
+{{-   $secrets_homelab = promptBool "Do you want to enable homelab secrets 🛖 " false -}}
+{{-   $core_toolset = promptBool "Do you want to enable the core toolset (requires GITHUB_TOKEN) 📌 " $core_default -}}
+{{-   if $core_toolset -}}
+{{-     $optional_toolset = promptBool "Do you want to enable the optional toolset 🗜️ " $optional_default -}}
+{{-   end -}}
 {{- end -}}
 
 encryption = "age"
@@ -53,6 +67,7 @@ encryption = "age"
 #  args = ["-f"]
 
 [data]
+  ephemeral = {{ $ephemeral }}
   profile = {{ $profile | quote }}
   secrets = {{ $secrets }}
   secrets_homelab = {{ $secrets_homelab }}

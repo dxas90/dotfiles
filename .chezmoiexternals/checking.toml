@@ -1,4 +1,4 @@
-{{- if .core_toolset -}} # core_toolset (GitHub API calls need GITHUB_TOKEN)
+{{- if and .core_toolset (not .ephemeral) -}} # core_toolset, not on Ephemeral Machines (GitHub API calls need GITHUB_TOKEN)
 {{ if and (eq .chezmoi.os "linux") (ne (env "XDG_SESSION_TYPE") "") -}} # VSCode-linux
 [".local/opt/VSCode"]
   type = "archive"

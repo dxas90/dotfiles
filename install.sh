@@ -36,7 +36,13 @@ else
   exit 1
 fi
 
-sh -c "$($FETCH https://raw.githubusercontent.com/dxas90/dotfiles/refs/heads/main/.install-password-manager.sh)"
+# Ephemeral Machines (Codespaces, VS Code devcontainers) get no password manager:
+# secrets are forced off there by .chezmoi.toml.tmpl
+if [ "${CODESPACES:-}" = "true" ] || [ "${REMOTE_CONTAINERS:-}" = "true" ]; then
+  echo "Ephemeral Machine detected: skipping password manager install"
+else
+  sh -c "$($FETCH https://raw.githubusercontent.com/dxas90/dotfiles/refs/heads/main/.install-password-manager.sh)"
+fi
 
 sh -c "$($FETCH get.chezmoi.io)" -- \
   -b "$HOME/.local/bin" init "$PROMPT_FLAG" --apply dxas90

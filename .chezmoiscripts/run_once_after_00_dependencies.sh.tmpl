@@ -1,3 +1,4 @@
+{{ if not .ephemeral -}}
 #!/bin/bash
 
 set -eu -o pipefail
@@ -85,3 +86,4 @@ main() {
 main "$@"
 
 # ex: ts=4 sw=4 et filetype=sh
+{{ end -}}

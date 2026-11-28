@@ -14,13 +14,17 @@ sudo apt install -y --no-install-recommends {{ $apt | join " " }}
   # Manjaro Linux-specific code
 yay -Syu --needed --noconfirm --noprogressbar {{ .packages.arch.yay | join " " }}
   {{   end -}}
-  {{ if (.chezmoi.osRelease.id | lower | contains "debian") -}}
+  {{ if or (.chezmoi.osRelease.id | lower | contains "debian") (index .chezmoi.osRelease "idLike" | default "" | lower | contains "debian") -}}
+  {{ $apt := .packages.ubuntu.apt -}}
+  {{ if .ephemeral }}{{ $apt = .packages.ephemeral.apt }}{{ end -}}
 sudo apt update
-sudo apt install -y --no-install-recommends {{ .packages.ubuntu.apt | join " " }}
+sudo apt install -y --no-install-recommends {{ $apt | join " " }}
   {{   end -}}
   {{ if (.chezmoi.osRelease.id | lower | contains "fedora") -}}
+  {{ $dnf := .packages.fedora.dnf -}}
+  {{ if .ephemeral }}{{ $dnf = .packages.ephemeral.dnf }}{{ end -}}
 sudo dnf update
-sudo dnf install -y {{ .packages.fedora.dnf | join " " }}
+sudo dnf install -y {{ $dnf | join " " }}
   {{   end -}}
   {{   end -}}
 {{ end -}}

@@ -1,0 +1,4 @@
+# Defaults for keys added to .chezmoi.toml.tmpl after machines were initialised.
+# Values in the config file's [data] override these, so existing machines keep
+# working without re-running `chezmoi init`.
+ephemeral: false

@@ -30,14 +30,22 @@ _Avoid_: home, at home
 A distrobox container that shares the host's home directory and so inherits its applied setup. Not a machine: it never gets its own **Bootstrap** or **Quick Setup**.
 _Avoid_: container, distro
 
+**Ephemeral Machine**:
+A Codespace or editor devcontainer that clones this repo and gets an **Unattended Bootstrap**. Always the **Personal** profile, never has secrets, and receives a reduced set of **OS Packages**, the core config files and repositories, and the **Core Toolset** when a GitHub token is available.
+_Avoid_: codespace (as the general term), devcontainer, disposable machine
+
 ### Getting set up
 
 **Bootstrap**:
 The full first run on a machine: answers the setup prompts, installs prerequisites, decrypts secrets, and applies everything including whichever of the **Core Toolset** and **Optional Toolset** were opted into.
 _Avoid_: install, setup
 
+**Unattended Bootstrap**:
+A **Bootstrap** with no prompts and no secrets, used on an **Ephemeral Machine**; it still installs the **OS Packages** but skips the steps that assume a long-lived machine (prerequisite bootstrapping, **Password Manager**, editor plugin sync).
+_Avoid_: silent install, CI bootstrap
+
 **Quick Setup**:
-A standalone, secret-free script for disposable environments with their own home directory (plain containers, devcontainers, VMs) that installs a handful of everyday CLIs via mise. Not part of the managed setup: it does not follow the global mise config and is never run by **Bootstrap** or **Apply**.
+A standalone, secret-free script for disposable environments with their own home directory that don't use this repo at all (plain containers, VMs) that installs a handful of everyday CLIs via mise. Not part of the managed setup: it does not follow the global mise config and is never run by **Bootstrap** or **Apply**.
 _Avoid_: quick install, lite bootstrap
 
 **Apply**:
