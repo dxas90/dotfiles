@@ -1,4 +1,4 @@
-{{- if .external_tools -}} # external_tools
+{{- if .core_toolset -}} # core_toolset
 [".local/bin/kubectl"]
   type = "file"
   refreshPeriod = "168h"
@@ -82,4 +82,4 @@
   refreshPeriod = "168h"
   url = '{{ gitHubLatestReleaseAssetURL "docker/docker-agent" (printf "docker-agent-%s-%s*" .chezmoi.os .chezmoi.arch ) }}'
   executable = true
-{{ end -}} # external_tools
+{{ end -}} # core_toolset

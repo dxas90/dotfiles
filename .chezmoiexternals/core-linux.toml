@@ -1,4 +1,4 @@
-{{- if .external_tools -}} # external_tools
+{{- if .core_toolset -}} # core_toolset
 {{ if eq .chezmoi.os "linux" -}}
 [".local/bin/jq"]
   type = "file"
@@ -168,4 +168,4 @@
   {{ end -}}
 
 {{ end -}} # linux-only tools
-{{ end -}} # external_tools
+{{ end -}} # core_toolset

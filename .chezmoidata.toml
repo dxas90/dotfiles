@@ -1,5 +1,3 @@
-[tools.bw]
-    version = "2026.4.1"
 [tools.bws]
     version = "1.0.0"
 [tools.kubectl]

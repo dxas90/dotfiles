@@ -26,5 +26,7 @@ dot_config/private_baloofilerc
 {{ end -}}
 # https://github.com/twpayne/chezmoi/discussions/3713#discussioncomment-9200616
 .ssh/config.d/.dell.txt
+GLOSSARY.md
+docs/
 
 # ex: ts=4 sw=4 et filetype=plaintext

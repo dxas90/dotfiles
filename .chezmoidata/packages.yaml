@@ -29,7 +29,7 @@ packages:
     - 'python3-pip'
     - 'python3-venv'
     - 'tk-dev'
-  epam_wsl:
+  mape:
     apt:
     - 'bash-completion'
     - 'build-essential'

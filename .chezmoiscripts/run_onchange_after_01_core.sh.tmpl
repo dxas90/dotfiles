@@ -1,6 +1,6 @@
 #!/bin/sh
 
-{{ if .external_tools -}}
+{{ if .core_toolset -}}
 {{- if eq (lookPath "kubectl") "" -}}
   echo "kubectl not found. Installing..."
   curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/{{ .chezmoi.os }}/{{ .chezmoi.arch }}/kubectl"
