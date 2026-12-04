@@ -5,7 +5,7 @@ set -eu
 # from https://gist.github.com/dxas90/9f0369536f4eddf2bddfd12e6cdd335b
 
 # Set default PATH
-PATH="$PATH${PATH:+:}$HOME/.local/bin"
+PATH="${PATH}${PATH:+:}${HOME}/.local/bin"
 export PATH
 
 # Decide chezmoi prompt mode (default: --promptDefaults)
@@ -45,4 +45,4 @@ else
 fi
 
 sh -c "$($FETCH get.chezmoi.io)" -- \
-  -b "$HOME/.local/bin" init "$PROMPT_FLAG" --apply dxas90
+  -b "${HOME}/.local/bin" init "$PROMPT_FLAG" --apply dxas90

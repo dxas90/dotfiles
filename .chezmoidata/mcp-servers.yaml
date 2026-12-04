@@ -11,12 +11,6 @@ mcp_servers:
     url: https://mcp.context7.com/mcp
     type: http
 
-  playwright:
-    command: npx
-    args:
-    - -y
-    - "@playwright/mcp@latest --config=${HOME}/.playwright/config.json"
-
   sequential-thinking:
     command: npx
     args:
@@ -29,9 +23,22 @@ mcp_servers:
     - mcp
     type: stdio
 
-  k8sgpt:
-    command: k8sgpt
+  # k8sgpt:
+  #   command: k8sgpt
+  #   args:
+  #   - serve
+  #   - --mcp
+  #   type: stdio
+
+  donsetch:
+    command: donsetch
     args:
-    - serve
+    - --mcp
+    - --supervised
+    type: stdio
+
+  cua-driver:
+    command: cua-driver
+    args:
     - --mcp
     type: stdio

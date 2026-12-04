@@ -95,14 +95,15 @@
       "command": "hermes",
       "args": ["acp"]
     },
-    "deepagents": {
+    "docker": {
       "type": "custom",
-      "command": "uvx",
+      "command": "/usr/local/bin/docker",
       "args": [
-        "--refresh",
-        "--from",
-        "git+https://github.com/dxas90/opsy-acp",
-        "opsy-acp"
+        "agent",
+        "serve",
+        "acp",
+        "opsy-acp",
+        "/home/daniel/C0D3/AI/factory.yaml"
       ]
     },
     "gemini": {
