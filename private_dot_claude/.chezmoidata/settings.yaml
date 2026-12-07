@@ -4,6 +4,7 @@ claude:
   enabledPlugins:
     langchain-skills@langchain-skills: true
     musketeers@opsy: true
+    mattpocock-skills@mattpocock: true
   env:
     CLAUDE_CODE_ENABLE_TELEMETRY: "0"
     OTEL_METRICS_EXPORTER: "otlp"
@@ -19,6 +20,10 @@ claude:
       source:
         source: "github"
         repo: "dxas90/opsy-bag"
+    mattpocock:
+      source:
+        source: "github"
+        repo: "mattpocock/skills"
   gitAttribution: false
   hooks:
     PreToolUse:

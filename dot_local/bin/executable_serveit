@@ -6,14 +6,6 @@ if [ "${MY_DEBUG,,}" == "true" ]; then set -x; elif [ "${MY_DEBUG,,}" == "verbos
 
 set -euo pipefail
 IFS=$'\n\t'
-temp_folder=$(mktemp -d -t tmp.XXXXXXXXXX)
-cd $temp_folder
-
-function finish {
-  rm -rf "$temp_folder"
-}
-
-trap finish EXIT
 
 port='8000'
 if [ $# -eq 1 ]; then

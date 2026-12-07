@@ -1,3 +1,4 @@
+{{ if eq .chezmoi.os "linux" -}}
 [Desktop Entry]
 Actions=new-empty-window;
 Categories=TextEditor;Development;IDE;
@@ -24,3 +25,4 @@ X-KDE-Username=
 Exec=/home/daniel/.local/opt/VSCode/bin/code --new-window %F
 Icon=vscode
 Name=New Empty Window
+{{ end -}}
