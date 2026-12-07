@@ -1,0 +1,51 @@
+# ==========================================================
+# Codex - Local llama.cpp
+# ==========================================================
+
+# Global settings - MUST precede all tables
+
+model = "Qwen4-35B-A3B"
+model_provider = "llamacpp"
+model_context_window = 131072
+
+check_for_update_on_startup = false
+disable_response_storage = true
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+# ==========================================================
+# Privacy
+# ==========================================================
+
+[analytics]
+enabled = false
+
+[feedback]
+enabled = false
+
+# ==========================================================
+# Sandbox
+# ==========================================================
+
+[sandbox_workspace_write]
+network_access = false
+
+# ==========================================================
+# Provider - shared by all profiles
+# ==========================================================
+
+[model_providers.llamacpp]
+name = "Local llama.cpp"
+base_url = "http://127.0.0.1:8080/v1"
+wire_api = "responses"
+requires_openai_auth = false
+stream_idle_timeout_ms = 900000
+
+# ==========================================================
+# Terminal UI
+# ==========================================================
+
+[tui]
+animations = false
+screen_reader_detection_done = true
