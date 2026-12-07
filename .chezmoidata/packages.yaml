@@ -5,8 +5,11 @@ packages:
   arch:
     yay:
     - 'bash-completion'
+    - 'bubblewrap'
     - 'ccid'
     - 'git'
+    - 'iproute2'
+    - 'iptables'
     - 'keepassxc'
     - 'kubeconform'
     - 'moreutils'
@@ -15,11 +18,15 @@ packages:
     - 'pinentry'
     - 'python-pipx'
     - 'python-pipenv'
+    - 'slirp4netns'
   ubuntu:
     apt:
     - 'bash-completion'
+    - 'bubblewrap'
     - 'coreutils'
     - 'git'
+    - 'iproute2'
+    - 'iptables'
     - 'keepassxc'
     - 'libtk8.6'
     - 'moreutils'
@@ -28,13 +35,17 @@ packages:
     - 'pipx'
     - 'python3-pip'
     - 'python3-venv'
+    - 'slirp4netns'
     - 'tk-dev'
   mape:
     apt:
     - 'bash-completion'
+    - 'bubblewrap'
     - 'build-essential'
     - 'coreutils'
     - 'git'
+    - 'iproute2'
+    - 'iptables'
     - 'keepassxc'
     - 'libtk8.6'
     - 'moreutils'
@@ -43,12 +54,16 @@ packages:
     - 'pipx'
     - 'python3-pip'
     - 'python3-venv'
+    - 'slirp4netns'
     - 'tk-dev'
   fedora:
     dnf:
     - 'bash-completion'
+    - 'bubblewrap'
     - 'coreutils'
     - 'git'
+    - 'iproute'
+    - 'iptables-nft'
     - 'keepassxc'
     - 'moreutils'
     - 'pcscd'
@@ -56,6 +71,7 @@ packages:
     - 'pipx'
     - 'python3-pip'
     - 'python3-virtualenv'
+    - 'slirp4netns'
     - 'tk-devel'
   # Ephemeral Machines: no YubiKey, desktop, or password manager, so no keepassxc/pcscd/pinentry/tk
   ephemeral:

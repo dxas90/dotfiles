@@ -26,6 +26,13 @@ sudo apt install -y --no-install-recommends {{ $apt | join " " }}
 sudo dnf update
 sudo dnf install -y {{ $dnf | join " " }}
   {{   end -}}
+  {{ if not .ephemeral -}}
+# Copilot's bubblewrap sandbox networking needs nf_conntrack: load it now and on every boot
+if [ ! -f /etc/modules-load.d/nf_conntrack.conf ]; then
+  echo nf_conntrack | sudo tee /etc/modules-load.d/nf_conntrack.conf >/dev/null
+fi
+sudo modprobe nf_conntrack
+  {{   end -}}
   {{   end -}}
 {{ end -}}
 
