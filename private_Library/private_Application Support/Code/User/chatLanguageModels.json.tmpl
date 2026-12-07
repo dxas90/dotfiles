@@ -1,0 +1,221 @@
+
+{{- if eq .profile "pas" }}
+[
+  {
+    "name": "Custom Endpoint BYOK",
+    "vendor": "customendpoint",
+    "apiKey": "${input:chat.lm.secret.-5af008f8}",
+    "apiType": "chat-completions",
+    "models": [
+      {
+        "id": "gpt-5.5",
+        "name": "GPT-5.5",
+        "url": "http://localhost:6655/litellm/v1",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 922000,
+        "maxOutputTokens": 128000
+      },
+      {
+        "id": "gpt-5-mini",
+        "name": "GPT-5 Mini",
+        "url": "http://localhost:6655/litellm/v1",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": false,
+        "streaming": true,
+        "maxInputTokens": 272000,
+        "maxOutputTokens": 128000
+      },
+      {
+        "id": "claude-haiku-4-5",
+        "name": "Anthropic Haiku Model CC",
+        "url": "http://localhost:6655/litellm/v1",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 200000,
+        "maxOutputTokens": 64000
+      },
+      {
+        "id": "gemini-2.5-pro",
+        "name": "Gemini 2.5 Pro",
+        "url": "http://localhost:6655/litellm/v1",
+        "toolCalling": true,
+        "vision": true,
+        "streaming": true,
+        "maxInputTokens": 1000000,
+        "maxOutputTokens": 65536
+      }
+    ]
+  }
+]
+{{ else }}
+[
+  {
+    "name": "Llama CPP",
+    "vendor": "customendpoint",
+    "apiKey": "${input:chat.lm.secret.-69812b23}",
+    "apiType": "chat-completions",
+    "models": [
+      {
+        "id": "gpt-oss-20b",
+        "name": "GPT-OSS 20B \u00b7 High Reasoning",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": false,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      },
+      {
+        "id": "Qwen3.8-27B",
+        "name": "Qwen3.8 27B \u00b7 Vision + MTP",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      },
+      {
+        "id": "Qwen3.8-27B-hermes",
+        "name": "Qwen3.8 27B \u00b7 Hermes LoRA",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": false,
+        "thinking": false,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      },
+      {
+        "id": "Qwen3.8-27B-nov",
+        "name": "Qwen3.8 27B \u00b7 Text + MTP",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": false,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      },
+      {
+        "id": "Inkling-2-Mini",
+        "name": "Inkling 2 Mini \u00b7 Vision",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": false,
+        "vision": true,
+        "thinking": false,
+        "streaming": true,
+        "maxInputTokens": 122880,
+        "maxOutputTokens": 8192
+      },
+      {
+        "id": "GLM-4.7-Flash",
+        "name": "GLM 4.7 Flash \u00b7 REAP",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": false,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      },
+      {
+        "id": "Spark-X2.6-4B",
+        "name": "Spark X2.6 4B",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": false,
+        "vision": false,
+        "thinking": false,
+        "streaming": true,
+        "maxInputTokens": 122880,
+        "maxOutputTokens": 8192
+      },
+      {
+        "id": "LFM3-1.7B",
+        "name": "LFM3 1.7B \u00b7 Text",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": false,
+        "vision": false,
+        "thinking": false,
+        "streaming": true,
+        "maxInputTokens": 122880,
+        "maxOutputTokens": 8192
+      },
+      {
+        "id": "LFM3-VL-2B",
+        "name": "LFM3 VL 2B \u00b7 Vision",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": false,
+        "vision": true,
+        "thinking": false,
+        "streaming": true,
+        "maxInputTokens": 28672,
+        "maxOutputTokens": 4096
+      },
+      {
+        "id": "LFM3-Omni-2B",
+        "name": "LFM3 Omni 2B \u00b7 Multimodal",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": false,
+        "vision": true,
+        "thinking": false,
+        "streaming": true,
+        "maxInputTokens": 28672,
+        "maxOutputTokens": 4096
+      },
+      {
+        "id": "Ternary-Bonsai-2.5-27B",
+        "name": "Ternary Bonsai 2.5 27B \u00b7 MTP",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      },
+      {
+        "id": "Flint-v1.1",
+        "name": "Flint v1.1 \u00b7 Agentic Coding",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": false,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 24576,
+        "maxOutputTokens": 8192
+      },
+      {
+        "id": "Qwen4-35B-A3B",
+        "name": "Qwen4 35B A3B \u00b7 SSD Engram + MTP",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": false,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      },
+      {
+        "id": "Qwen4-35B-A3B-Vision",
+        "name": "Qwen4 35B A3B \u00b7 Vision + MTP",
+        "url": "http://localhost:8080/v1",
+        "toolCalling": true,
+        "vision": true,
+        "thinking": true,
+        "streaming": true,
+        "maxInputTokens": 114688,
+        "maxOutputTokens": 16384
+      }
+    ]
+  }
+]
+{{- end }}
