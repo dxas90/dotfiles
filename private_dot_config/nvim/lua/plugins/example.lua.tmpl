@@ -62,7 +62,7 @@ if true then
     opts = {
       temp_dir = "~/.config/nvim/templates", -- Template directory
       author = "Daniel Ramirez",             -- Your name
-      email = "1261887+dxas90@users.noreply.github.com",            -- Email address
+      email = {{ .git.email | quote }}, -- Email address
     },
     config = function(_, opts)
       require("template").setup(opts)

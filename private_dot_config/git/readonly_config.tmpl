@@ -103,7 +103,7 @@
 	event = pre-commit
 
 [user]
-	email = "1261887+dxas90@users.noreply.github.com"
+	email = {{ .git.email | quote }}
 	name = "Daniel Ramirez"
 	signingKey = ~/.ssh/id_rsa.pub
 
