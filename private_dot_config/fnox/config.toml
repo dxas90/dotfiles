@@ -1,3 +1,9 @@
+#:schema https://fnox.jdx.dev/schema.json
+
+# Global default for missing secrets
+if_missing = "warn"
+default_provider = "age"
+
 # https://github.com/jdx/fnox/blob/main/example.fnox.toml
 [providers.age]
   type = "age"

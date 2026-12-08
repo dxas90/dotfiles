@@ -76,6 +76,7 @@
 
 [init]
 	defaultBranch = "main"
+	templatedir = ~/.config/git/template
 
 [merge]
 	conflictstyle = "diff3"
@@ -95,13 +96,20 @@
 
 [tag]
 	gpgSign = true
+	sort = -version:refname
+
+[hook "author-identity"]
+	command = ~/.config/git/hooks/author-identity
+	event = pre-commit
 
 [user]
 	email = "1261887+dxas90@users.noreply.github.com"
 	name = "Daniel Ramirez"
 	signingKey = ~/.ssh/id_rsa.pub
 
+{{- if eq .profile "pas" }}
 [includeIf "gitdir/i:~/C0D3/PAS/"]
 	path = ~/C0D3/PAS/.gitconfig
+{{- end }}
 
 {{ template "org-gitconfig-include-if" dict "dir_entry" "~/C0D3/NA/" -}}

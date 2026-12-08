@@ -57,6 +57,7 @@
    - `bw` (official Bitwarden CLI) installed via `.install-password-manager.sh` hook
    - Database location: `~/Sync/chezmoi.kdbx` (KeePassXC)
    - Password manager binaries: Installed to `~/.local/bin/` by bootstrap script
+   - Bitwarden account email and self-hosted server URL are never committed (public repo): use `.bitwarden.email` / `.bitwarden.url` in templates (asked once by `promptStringOnce`) and `$BW_USER` / `$BW_URL` in scripts. The shared rbw config lives in `.chezmoitemplates/rbw-config.json`
 
 3. **Environment flags** (control secret loading):
    - `SECRETS_OFF=off` — skip secret injection (for clean installs without age key)

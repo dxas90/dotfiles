@@ -5,7 +5,7 @@ Installs the Bitwarden CLIs if missing and logs in to the **Bitwarden Vault** (s
 ## Usage
 
 ```sh
-custom-bw-login local        # bw  → self-hosted server (vault.example.com)
+custom-bw-login local        # bw  → self-hosted server ($BW_URL)
 custom-bw-login remote       # bw  → official server (vault.bitwarden.com)
 custom-bw-login alt          # rbw → self-hosted server
 custom-bw-login alt-remote   # rbw → official server
@@ -21,7 +21,10 @@ The `rbw` modes configure rbw's server and email, then log in, unlock, and sync.
 
 ## Configuration
 
-- `BW_USER`: Bitwarden account email (has a built-in default).
+- `BW_USER`: Bitwarden account email.
+- `BW_URL`: self-hosted server URL (only for `local` and `alt`).
+
+Neither value is stored in this public repo. `chezmoi init` asks for them once per machine (`bitwarden.email` and `bitwarden.url` in `~/.config/chezmoi/chezmoi.toml`) and `~/.env-secrets` exports them. If they're unset, the script asks for them.
 - `MY_DEBUG=true` or `MY_DEBUG=verbose`: trace the script.
 
 Tool versions (`bw`, `rbw`) are pinned inside the script itself.

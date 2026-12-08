@@ -1,0 +1,8 @@
+#!/bin/bash
+
+set -euo pipefail
+
+rbw stop-agent
+rbw purge
+rbw login
+rbw sync

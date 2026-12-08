@@ -17,7 +17,11 @@ Library
 {{ end -}}
 {{- if not (stat (joinPath (env "HOME") ".config/chezmoi/key.txt")) -}}
 .config/sops/age/keys.txt.age
-{{- end -}}
+{{- end }}
+{{ if .ephemeral -}}
+# Ephemeral Machines never get a Password Manager, so no rbw config
+.config/rbw
+{{ end -}}
 {{ if ne .chezmoi.os "linux" -}}
 dot_config/systemd/user/home-daniel-C0D3-Remote.mount
 dot_config/private_baloofilerc

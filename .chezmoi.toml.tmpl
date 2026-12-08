@@ -16,6 +16,9 @@
 {{- $secrets_homelab := false -}}
 {{- $core_toolset := false -}}
 {{- $optional_toolset := false -}}
+{{- /* Bitwarden account: asked once and kept in the local chezmoi.toml, never committed (public repo) */ -}}
+{{- $bw_email := "" -}}
+{{- $bw_url := "" -}}
 
 {{- if $ephemeral -}}
 {{- /* Core Toolset needs a GitHub token for API rate limits: Codespaces provide one, plain devcontainers usually don't */ -}}
@@ -35,6 +38,8 @@
 {{-   if $core_toolset -}}
 {{-     $optional_toolset = promptBool "Do you want to enable the optional toolset 🗜️ " $optional_default -}}
 {{-   end -}}
+{{-   $bw_email = promptStringOnce . "bitwarden.email" "Bitwarden account email 📧 " -}}
+{{-   $bw_url = promptStringOnce . "bitwarden.url" "Self-hosted Bitwarden server URL 🏠 " -}}
 {{- end -}}
 
 encryption = "age"
@@ -46,7 +51,8 @@ encryption = "age"
     mode = "open"
 [scriptEnv]
 {{- if $secrets }}
-    BW_USER = "1261887+dxas90@users.noreply.github.com"
+    BW_USER = {{ $bw_email | quote }}
+    BW_URL = {{ $bw_url | quote }}
     SAFE_FOLDER = "$HOME/Vaults/Safe"
 {{- end }}
     NIXPKGS_ALLOW_UNFREE = "1"
@@ -73,3 +79,6 @@ encryption = "age"
   secrets_homelab = {{ $secrets_homelab }}
   core_toolset = {{ $core_toolset }}
   optional_toolset = {{ $optional_toolset }}
+[data.bitwarden]
+  email = {{ $bw_email | quote }}
+  url = {{ $bw_url | quote }}

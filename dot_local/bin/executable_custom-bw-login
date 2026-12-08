@@ -109,6 +109,16 @@ _oathtool() {
    python3 <(curl -sL "https://raw.githubusercontent.com/dxas90/dotfiles/refs/heads/main/dot_local/bin/executable_oathtool") "$@"
 }
 
+# Account details stay out of this public repo: read them from the environment
+# (exported by ~/.env-secrets) or ask. /dev/tty keeps prompts working when piped from curl.
+require_var() {
+  local name="$1" prompt="$2"
+  if [ -z "${!name:-}" ]; then
+    read -rp "${prompt}: " "${name?}" </dev/tty || true
+    [ -n "${!name:-}" ] || { echo "${name} is required." >&2; exit 1; }
+  fi
+}
+
 # Function to log into Bitwarden and handle session management
 bw_login() {
     install_password_manager
@@ -119,14 +129,16 @@ bw_login() {
     bw logout >/dev/null 2>&1 || true
 
     # Configure Bitwarden server based on local or remote usage
+    require_var BW_USER "Bitwarden account email"
     if [ "$bitwarden" == "local" ]; then
-        bw config server "https://vault.example.com"
+        require_var BW_URL "Self-hosted Bitwarden server URL"
+        bw config server "${BW_URL}"
     else
         bw config server "https://vault.bitwarden.com"
     fi
 
     # Attempt to log in and retrieve a session key
-    BW_SESSION=$(bw login "${BW_USER:-1261887+dxas90@users.noreply.github.com}" --method 0 --raw)
+    BW_SESSION=$(bw login "${BW_USER}" --method 0 --raw)
 
     # Check if login was successful
     if [ -n "$BW_SESSION" ]; then
@@ -150,12 +162,14 @@ rbw_login() {
     rbw logout >/dev/null 2>&1 || true
 
     # Configure Bitwarden server based on local or remote usage
+    require_var BW_USER "Bitwarden account email"
     if [ "$bitwarden" == "local" ]; then
-      rbw config set base_url "https://vault.example.com"
+      require_var BW_URL "Self-hosted Bitwarden server URL"
+      rbw config set base_url "${BW_URL}"
     else
       rbw config set base_url "https://vault.bitwarden.com"
     fi
-    rbw config set email "${BW_USER:-1261887+dxas90@users.noreply.github.com}"
+    rbw config set email "${BW_USER}"
     rbw login
     rbw unlock
     rbw sync

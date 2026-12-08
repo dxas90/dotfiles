@@ -1,0 +1,12 @@
+{
+  "email": {{ .bitwarden.email | toJson }},
+  "sso_id": null,
+  "base_url": {{ .bitwarden.url | toJson }},
+  "identity_url": null,
+  "ui_url": null,
+  "notifications_url": null,
+  "lock_timeout": 3600,
+  "sync_interval": 300,
+  "pinentry": "pinentry-curses",
+  "client_cert_path": null
+}
