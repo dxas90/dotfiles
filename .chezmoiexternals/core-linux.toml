@@ -166,5 +166,27 @@
   url = '{{ gitHubLatestReleaseAssetURL "linebender/resvg" (printf "resvg-%s-aarch64*" .chezmoi.os ) }}'
   {{ end -}}
 
+# https://github.com/matthart1983/netwatch/blob/main/docs/REFERENCE.md#running-without-sudo-linux
+[".local/bin/netwatch"]
+  type = "archive-file"
+  executable = true
+  path = "netwatch-linux-x86_64-static"
+  refreshPeriod = "168h"
+  url = '{{ gitHubLatestReleaseAssetURL "matthart1983/netwatch" (printf "*linux-x86_64-static*" ) }}'
+
+[".local/bin/diskwatch"]
+  type = "archive-file"
+  executable = true
+  path = "diskwatch-linux-x86_64-static"
+  refreshPeriod = "168h"
+  url = '{{ gitHubLatestReleaseAssetURL "matthart1983/diskwatch" (printf "*linux-x86_64-static*" ) }}'
+
+[".local/bin/syswatch"]
+  type = "archive-file"
+  executable = true
+  path = "syswatch-linux-x86_64-static"
+  refreshPeriod = "168h"
+  url = '{{ gitHubLatestReleaseAssetURL "matthart1983/syswatch" (printf "*linux-x86_64-static*" ) }}'
+
 {{ end -}} # linux-only tools
 {{ end -}} # core_toolset
