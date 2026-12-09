@@ -3,9 +3,8 @@
 [".local/opt/VSCode"]
   type = "archive"
   stripComponents = 1
-  refreshPeriod = "48h"
-  {{ $codeVersion := (gitHubLatestRelease "microsoft/vscode").TagName }}
-  url = "https://update.code.visualstudio.com/{{ $codeVersion }}/linux-x64/stable"
+  refreshPeriod = "168h"
+  url = "https://update.code.visualstudio.com/latest/linux-x64/stable"
   exact = false
 
 [".local/share/fonts/Source Code Pro"]
