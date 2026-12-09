@@ -1,0 +1,41 @@
+[Unit]
+Description=netwatch fleet agent (headless network forensics)
+Documentation=https://github.com/matthart1983/netwatch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=netwatch daemon --metrics
+
+Restart=on-failure
+RestartSec=5s
+
+# Run unprivileged with only the capabilities the collectors need. eBPF
+# attribution needs CAP_BPF + CAP_PERFMON; raw packet capture needs CAP_NET_RAW.
+# With the sandbox on, the daemon drops CAP_NET_RAW from its threads once capture
+# has opened. The open capture descriptor can still capture and inject on any
+# interface in this network namespace.
+# https://github.com/matthart1983/netwatch/blob/main/docs/REFERENCE.md#running-without-sudo-linux
+AmbientCapabilities=CAP_NET_RAW CAP_BPF CAP_PERFMON
+CapabilityBoundingSet=CAP_NET_RAW CAP_BPF CAP_PERFMON
+NoNewPrivileges=yes
+
+# Defense in depth — netwatch also applies its own Landlock sandbox post-init.
+# Its write grants need each directory owned by the service user and 0700.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+CacheDirectory=netwatch
+CacheDirectoryMode=0700
+StateDirectory=netwatch
+StateDirectoryMode=0700
+LogsDirectory=netwatch
+LogsDirectoryMode=0700
+
+# The daemon flushes its durable queue on SIGTERM (bounded ~8s); give it room.
+KillSignal=SIGTERM
+TimeoutStopSec=15s
+
+[Install]
+WantedBy=multi-user.target
