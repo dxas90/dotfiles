@@ -188,5 +188,12 @@
   refreshPeriod = "168h"
   url = '{{ gitHubLatestReleaseAssetURL "matthart1983/syswatch" (printf "*linux-x86_64-static*" ) }}'
 
+[".local/bin/vmagent"]
+  type = "archive-file"
+  executable = true
+  path = "vmagent-prod"
+  refreshPeriod = "168h"
+  url = '{{ gitHubLatestReleaseAssetURL "VictoriaMetrics/VictoriaMetrics" (printf "vmutils-linux-amd64-%s.tar.gz" ((gitHubLatestRelease "VictoriaMetrics/VictoriaMetrics").TagName | toString)) }}'
+
 {{ end -}} # linux-only tools
 {{ end -}} # core_toolset

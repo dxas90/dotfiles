@@ -1,0 +1,35 @@
+[Unit]
+Description=VictoriaMetrics Agent
+Documentation=https://docs.victoriametrics.com/victoriametrics/vmagent/
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+
+ExecStartPre=-/bin/mkdir -p ~/.local/state/vmagent
+
+ExecStart=%h/.local/bin/vmagent \
+    -promscrape.config=%h/.config/vmagent/scrape.yml \
+    -remoteWrite.url=http://10.89.89.75:8428/api/v1/write \
+    -remoteWrite.tmpDataPath=%h/.local/state/vmagent \
+    -remoteWrite.maxDiskUsagePerURL=1GB \
+    -httpListenAddr=127.0.0.1:8429 \
+    -memory.allowedBytes=128MiB
+
+ExecReload=/usr/bin/kill -HUP $MAINPID
+
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=60s
+
+MemoryAccounting=yes
+CPUAccounting=yes
+OOMPolicy=stop
+LimitNOFILE=65535
+
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
