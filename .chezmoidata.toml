@@ -9,7 +9,7 @@
 [tools.vagrant]
     version = "2.4.9"
 [tools.rclone]
-    version = "1.76.0"
+    version = "1.76.1"
 [tools.kopia]
     version = "0.23.1"
 [tools.helm]
