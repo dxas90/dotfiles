@@ -23,6 +23,9 @@
   url = '{{ gitHubLatestReleaseAssetURL "eza-community/eza" (printf "eza_x86_64-unknown-%s-gnu.zip" .chezmoi.os) }}'
   path = "eza"
   executable = true
+{{ if and (not .ephemeral) (eq .chezmoi.arch "amd64") -}}
+# rbw is a Password Manager (never on Ephemeral Machines) and only ships a linux_amd64 tarball:
+# on any other arch the asset lookup finds nothing and chezmoi fails with "no URL"
 [".local/bin/rbw"]
   type = "archive-file"
   refreshPeriod = "168h"
@@ -35,6 +38,7 @@
   url = '{{ gitHubLatestReleaseAssetURL "doy/rbw" (printf "rbw_*_%s_%s*" .chezmoi.os .chezmoi.arch) }}'
   path = "rbw-agent"
   executable = true
+{{ end -}}
 
 [".local/bin/k9s"]
   type = "archive-file"
