@@ -19,6 +19,7 @@
 {{- /* Bitwarden account: asked once and kept in the local chezmoi.toml, never committed (public repo) */ -}}
 {{- $bw_email := "" -}}
 {{- $bw_url := "" -}}
+{{- $git_author := "Daniel Ramirez" -}}
 {{- /* Git commit email: GitHub noreply by default so the real address never lands in commits */ -}}
 {{- $git_email := "1261887+dxas90@users.noreply.github.com" -}}
 
@@ -42,6 +43,7 @@
 {{-   end -}}
 {{-   $bw_email = promptStringOnce . "bitwarden.email" "Bitwarden account email 📧 " -}}
 {{-   $bw_url = promptStringOnce . "bitwarden.url" "Self-hosted Bitwarden server URL 🏠 " -}}
+{{-   $git_author = promptStringOnce . "git.author" "Git commit author 🖋️ " $git_author -}}
 {{-   $git_email = promptStringOnce . "git.email" "Git commit email ✉️ " $git_email -}}
 {{- end -}}
 
@@ -87,3 +89,4 @@ encryption = "age"
   url = {{ $bw_url | quote }}
 [data.git]
   email = {{ $git_email | quote }}
+  author = {{ $git_author | quote }}

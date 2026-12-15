@@ -61,7 +61,7 @@ if true then
     },
     opts = {
       temp_dir = "~/.config/nvim/templates", -- Template directory
-      author = "Daniel Ramirez",             -- Your name
+      author = {{ .git.author | quote }},             -- Your name
       email = {{ .git.email | quote }}, -- Email address
     },
     config = function(_, opts)
