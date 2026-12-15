@@ -31,7 +31,7 @@ A distrobox container that shares the host's home directory and so inherits its 
 _Avoid_: container, distro
 
 **Ephemeral Machine**:
-A Codespace or editor devcontainer that clones this repo and gets an **Unattended Bootstrap**. Always the **Personal** profile, never has secrets, and receives a reduced set of **OS Packages**, the core config files and repositories, and the **Core Toolset** when a GitHub token is available.
+A Codespace, editor devcontainer or AI agent sandbox (`AI_AGENT=true`) that clones this repo and gets an **Unattended Bootstrap**; an AI agent is still asked which git author and email to commit as. Always the **Personal** profile, never has secrets, and receives a reduced set of **OS Packages**, the core config files and repositories, and the **Core Toolset** when a GitHub token is available.
 _Avoid_: codespace (as the general term), devcontainer, disposable machine
 
 ### Getting set up

@@ -2,3 +2,4 @@
 # Values in the config file's [data] override these, so existing machines keep
 # working without re-running `chezmoi init`.
 ephemeral: false
+ai_agent: false

@@ -7,9 +7,10 @@
 {{- else if and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 {{-   $detected_profile = "mape" -}}
 {{- end -}}
-{{- /* Ephemeral Machine: Codespace or VS Code devcontainer, set up unattended with secrets forced off.
+{{- /* Ephemeral Machine: Codespace, VS Code devcontainer or AI agent sandbox, set up unattended with secrets forced off.
        Deliberately not /run/.containerenv or /.dockerenv, which also match distrobox Boxes. */ -}}
-{{- $ephemeral := or (eq (env "CODESPACES") "true") (eq (env "REMOTE_CONTAINERS") "true") -}}
+{{- $ai_agent := eq (env "AI_AGENT") "true" -}}
+{{- $ephemeral := or (eq (env "CODESPACES") "true") (eq (env "REMOTE_CONTAINERS") "true") $ai_agent -}}
 
 {{- $profile := "personal" -}}
 {{- $secrets := false -}}
@@ -43,6 +44,9 @@
 {{-   end -}}
 {{-   $bw_email = promptStringOnce . "bitwarden.email" "Bitwarden account email 📧 " -}}
 {{-   $bw_url = promptStringOnce . "bitwarden.url" "Self-hosted Bitwarden server URL 🏠 " -}}
+{{- end -}}
+{{- /* AI agents commit, so they get asked who they commit as; Codespaces and devcontainers keep the defaults */ -}}
+{{- if or (not $ephemeral) $ai_agent -}}
 {{-   $git_author = promptStringOnce . "git.author" "Git commit author 🖋️ " $git_author -}}
 {{-   $git_email = promptStringOnce . "git.email" "Git commit email ✉️ " $git_email -}}
 {{- end -}}
@@ -79,6 +83,7 @@ encryption = "age"
 
 [data]
   ephemeral = {{ $ephemeral }}
+  ai_agent = {{ $ai_agent }}
   profile = {{ $profile | quote }}
   secrets = {{ $secrets }}
   secrets_homelab = {{ $secrets_homelab }}
