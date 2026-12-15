@@ -41,7 +41,7 @@ fi
 if [ "${CODESPACES:-}" = "true" ] || [ "${REMOTE_CONTAINERS:-}" = "true" ]; then
   echo "Ephemeral Machine detected: skipping password manager install"
 else
-  sh -c "$($FETCH https://raw.githubusercontent.com/dxas90/dotfiles/refs/heads/main/.install-password-manager.sh)"
+  bash -c "$($FETCH https://raw.githubusercontent.com/dxas90/dotfiles/refs/heads/main/.install-password-manager.sh)"
 fi
 
 sh -c "$($FETCH get.chezmoi.io)" -- \
