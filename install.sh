@@ -38,7 +38,9 @@ fi
 
 # Ephemeral Machines (Codespaces, VS Code devcontainers) get no password manager:
 # secrets are forced off there by .chezmoi.toml.tmpl
-if [ "${CODESPACES:-}" = "true" ] || [ "${REMOTE_CONTAINERS:-}" = "true" ]; then
+if [ "${CODESPACES:-}" = "true" ] ||
+   [ "${REMOTE_CONTAINERS:-}" = "true" ] ||
+   [ "${AI_AGENT:-}" = "true" ]; then
   echo "Ephemeral Machine detected: skipping password manager install"
 else
   bash -c "$($FETCH https://raw.githubusercontent.com/dxas90/dotfiles/refs/heads/main/.install-password-manager.sh)"
