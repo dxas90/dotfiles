@@ -21,6 +21,7 @@ fi
 
 denied_digests=(
   "80481824b07faaca9d28153e346f4fc3601c7bb8702e4513ec1f18c53c21d8fe"
+  "ccbfd0fdfea68d584d90cc99f1e031def8274467defea6cfb621c5f49cd1dd2e" # personal address: commit as the GitHub noreply one
 )
 
 for var in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
