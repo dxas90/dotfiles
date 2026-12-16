@@ -1,0 +1,17 @@
+# Project-scoped use of the rbw plugin. The global setup lives in
+# ~/.config/mise/config.secrets.toml (rendered by chezmoi); use this only when a
+# project needs its own secrets. Review, then `mise trust` this file.
+[plugins]
+rbw = "~/.local/share/mise-env-rbw"
+
+[env._.rbw]
+tools = true
+timeout = 5
+# profile = "work"       # rbw profile (RBW_PROFILE); default inherits the current one
+# folder = "development"
+
+[env._.rbw.secrets]
+OPENAI_API_KEY = "openai"
+GITHUB_TOKEN = { item = "REPLACE_WITH_ENTRY_UUID", field = "MSI_TOKEN" }
+DOCKER_USERNAME = { item = "docker", field = "username" }
+DOCKER_PASSWORD = { item = "docker", field = "password" }

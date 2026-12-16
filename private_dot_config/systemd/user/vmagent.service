@@ -7,7 +7,7 @@ StartLimitBurst=5
 [Service]
 Type=simple
 
-ExecStartPre=-/bin/mkdir -p ~/.local/state/vmagent
+ExecStartPre=-/bin/mkdir -p ~/.local/state/vmagent/persistent-queue
 
 ExecStart=%h/.local/bin/vmagent \
     -promscrape.config=%h/.config/vmagent/scrape.yml \

@@ -32,8 +32,6 @@ PS1="\
 # env-secrets
 [ -f "$HOME/.env-secrets" ] && source "$HOME/.env-secrets"
 
-for script in "$HOME/.env-secrets.d/"*.sh; do [ -f "$script" ] && source "$script"; done
-
 [ -f ~/.bw_session ] && source ~/.bw_session
 [ -f $HOME/.cargo/env ] && source $HOME/.cargo/env
 [ -f ~/Vaults/work/.key_values ] && source ~/Vaults/work/.key_values

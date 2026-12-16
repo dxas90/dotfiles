@@ -19,9 +19,14 @@ Library
 .config/sops/age/keys.txt.age
 {{- end }}
 {{ if .ephemeral -}}
-# Ephemeral Machines never get a Password Manager, so no rbw config
+# Ephemeral Machines never get a Password Manager, so no rbw config or rbw mise plugin
 .config/rbw
+.local/share/mise-env-rbw
 {{ end -}}
+# mise-env-rbw: only metadata.lua and hooks/ are the plugin; docs, examples and tests stay in the repo
+.local/share/mise-env-rbw/README.md
+.local/share/mise-env-rbw/examples
+.local/share/mise-env-rbw/tests
 {{ if ne .chezmoi.os "linux" -}}
 dot_config/systemd/user/home-daniel-C0D3-Remote.mount
 dot_config/private_baloofilerc

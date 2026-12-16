@@ -340,4 +340,30 @@ let_me_mac() {
   xattr -d com.apple.quarantine "$1"
 }
 
+tailscale_ping() {
+  if ! command -v tailscale >/dev/null 2>&1; then
+    echo "tailscale command not found. Please install Tailscale first."
+    return 1
+  fi
+  tailscale status | head -n 12 | awk '{printf "%s\n", $2}' | xargs -I {} ping -c 2 {}
+}
+
+mise-secret() {
+    if [[ $# -ne 1 ]]; then
+        echo "Usage: mise-secret VARIABLE_NAME" >&2
+        return 1
+    fi
+
+    local recipient
+
+    recipient="$(
+        chezmoi dump-config --format json |
+            jq -er '.age.recipients[0]'
+    )" || return 1
+
+    mise set --age-encrypt \
+        --age-recipient "$recipient" \
+        --prompt "$1"
+}
+
 # ex: ts=4 sw=4 et filetype=sh
