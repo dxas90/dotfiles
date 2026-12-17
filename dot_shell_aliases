@@ -1,3 +1,6 @@
+
+for script in "${HOME}/.env-secrets.d/"*.sh; do [ -f "$script" ] && source "$script"; done
+
 alias aliases='alias | grep'
 alias aria2c='aria2c --summary-interval 0 -x 10 -c -s 10 -k 1M -j 10 -U "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36" --save-cookies=/tmp/aria2c_cookies '
 alias cls="printf '\33c\e[3J'" # This is equivalent to clear && printf '\e[3J'
