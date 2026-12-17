@@ -1,17 +1,18 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 [tools]
-awscli = { version = "2", symlink_bins = "true" }
-glab = { version = "latest", symlink_bins = "true" }
-gh = { version = "latest", symlink_bins = "true" }
-node = { version = "26", symlink_bins = "true" }
-usage = { version = "latest", symlink_bins = "true" }
-fnox = { version = "latest", symlink_bins = "true" }
-yazi = { version = "latest", symlink_bins = "true" }
 "github:doy/rbw" = { version = "latest", symlink_bins = "true" }
 age = { version = "latest", symlink_bins = "true" }
 age-plugin-yubikey = { version = "latest", symlink_bins = "true" }
+gh = { version = "latest", symlink_bins = "true" }
+usage = { version = "latest", symlink_bins = "true" }
+{{ if not .ephemeral -}}
+awscli = { version = "2", symlink_bins = "true" }
+fnox = { version = "latest", symlink_bins = "true" }
+glab = { version = "latest", symlink_bins = "true" }
+node = { version = "26", symlink_bins = "true" }
+yazi = { version = "latest", symlink_bins = "true" }
 # "npm:@slidev/cli" = "latest"
-
+{{ end }}
 # [tools."http:my-tool"]
 # version = "1.0.0"
 
