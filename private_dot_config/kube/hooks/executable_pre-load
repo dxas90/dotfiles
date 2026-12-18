@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Refresh credentials
+# Retrieve secrets from rbw
+# Establish VPN connection
+# Generate kubeconfig
+# Validate cluster access

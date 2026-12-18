@@ -27,6 +27,15 @@ genpass() {
   echo
 }
 
+kubectl() {
+    local config
+
+    config="$(kubeconfig-loader "$HOME/.kube/config.d")" \
+        || return $?
+
+    KUBECONFIG="$config" command kubectl "$@"
+}
+
 # alias keepassxc-cli='flatpak run --command=keepassxc-cli org.keepassxc.KeePassXC "$@"'
 alias k=kubectl
 alias kx=kubectx
