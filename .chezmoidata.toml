@@ -3,7 +3,7 @@
 [tools.kubectl]
     version = "1.38.0"
 [tools.cloudflared]
-    version = "2026.12.1"
+    version = "2026.12.2"
 [tools.go_task]
     version = "3.55.0"
 [tools.vagrant]
