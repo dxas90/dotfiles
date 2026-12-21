@@ -45,12 +45,16 @@
     "dock": "left"
   },
   "agent": {
+    "auto_compact": {
+      "enabled": true,
+      "threshold": "90%"
+    },
     "commit_message_model": {
       "provider": "llama.cpp",
       "model": "Qwen4-35B-A3B",
       "enable_thinking": false
     },
-   
+    "commit_message_instructions": "Follow the repository's git commit.template if configured; otherwise, use a commit subject of no more than 50 characters in imperative mood, capitalized and without a trailing period, followed by a blank line and a body explaining why the change is needed (not how), keeping lines within 72 characters and including relevant references or links when applicable.",
     "tool_permissions": {
       "tools": {
         "create_directory": {
