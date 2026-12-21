@@ -31,11 +31,12 @@ mcp_servers:
   #   type: stdio
 
   donsetch:
-    command: donsetch
-    args:
-    - --mcp
-    - --supervised
-    type: stdio
+    url: http://127.0.0.1:8765/mcp
+    type: http
+
+  # lightpanda:
+  #   url: http://127.0.0.1:9223/mcp
+  #   type: http
 
   cua-driver:
     command: cua-driver

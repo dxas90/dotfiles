@@ -1,0 +1,18 @@
+[Unit]
+Description=lightpanda
+After=default.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/C0D3
+ExecStart=%h/.local/bin/lightpanda mcp --port 9223
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=30s
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target
