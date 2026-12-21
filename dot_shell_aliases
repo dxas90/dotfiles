@@ -378,4 +378,12 @@ mise-secret() {
         --prompt "$1"
 }
 
+local_claude() {
+    ANTHROPIC_BASE_URL="http://localhost:8080" \
+    ANTHROPIC_AUTH_TOKEN="local" \
+    ANTHROPIC_API_KEY="" \
+    ANTHROPIC_MODEL="Qwen4-35B-A3B" \
+    claude --model "Qwen4-35B-A3B" "$@"
+}
+
 # ex: ts=4 sw=4 et filetype=sh
