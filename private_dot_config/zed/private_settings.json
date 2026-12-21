@@ -36,14 +36,6 @@
     "context7": {
       "enabled": true,
       "url": "https://mcp.context7.com/mcp"
-    },
-    "aws-knowledge-mcp-server": {
-      "enabled": true,
-      "url": "https://knowledge-mcp.global.api.aws"
-    },
-    "donsetch": {
-      "enabled": true,
-      "url": "http://127.0.0.1:8765/mcp"
     }
   },
   "outline_panel": {
@@ -58,6 +50,7 @@
       "model": "Qwen4-35B-A3B",
       "enable_thinking": false
     },
+   
     "tool_permissions": {
       "tools": {
         "create_directory": {
