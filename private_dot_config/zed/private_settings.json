@@ -7,6 +7,30 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "language_models": {
+    "openai_compatible": {
+      "llamacpp": {
+        "api_url": "http://localhost:8080/v1",
+        "available_models": [
+          {
+            "name": "Qwen4-35B-A3B",
+            "max_tokens": 200000,
+            "max_output_tokens": 32000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true,
+              "interleaved_reasoning": false,
+              "max_tokens_parameter": false
+            }
+          }
+        ]
+      }
+    }
+  },
   "cli_default_open_behavior": "existing_window",
   "context_servers": {
     "context7": {
@@ -16,6 +40,10 @@
     "aws-knowledge-mcp-server": {
       "enabled": true,
       "url": "https://knowledge-mcp.global.api.aws"
+    },
+    "donsetch": {
+      "enabled": true,
+      "url": "http://127.0.0.1:8765/mcp"
     }
   },
   "outline_panel": {
@@ -76,12 +104,23 @@
   "base_keymap": "VSCode",
   "ensure_final_newline_on_save": true,
   "agent_servers": {
-    "hermes-agent": {
+    "musketeers": {
+      "default_config_options": {
+        "model": "custom:llama:Qwen4-35B-A3B"
+      },
       "type": "custom",
       "command": "hermes",
-      "args": ["acp"]
+      "args": [
+        "-p",
+        "musketeers",
+        "acp"
+      ]
     },
     "docker": {
+      "default_config_options": {
+        "mode": "balanced",
+        "model": "model:coder"
+      },
       "type": "custom",
       "command": "/usr/local/bin/docker",
       "args": [
@@ -91,13 +130,7 @@
         "/home/daniel/C0D3/AI/opsy-acp.yaml"
       ]
     },
-    "gemini": {
-      "type": "registry"
-    },
     "github-copilot-cli": {
-      "type": "registry"
-    },
-    "cline": {
       "type": "registry"
     },
     "claude-acp": {
