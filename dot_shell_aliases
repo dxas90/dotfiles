@@ -386,4 +386,135 @@ local_claude() {
     claude --model "Qwen4-35B-A3B" "$@"
 }
 
+procenv() {
+    local mode="process"
+    local target=""
+    local filter=""
+    local pid env_data
+    local -a pids=()
+    local -a reader=(cat)
+
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            -u|--user)
+                mode="user"
+                ;;
+            -s|--system|--global)
+                mode="system"
+                ;;
+            -p|--process)
+                mode="process"
+                ;;
+            --pid)
+                mode="pid"
+                ;;
+            --sudo)
+                reader=(sudo cat)
+                ;;
+            -h|--help)
+                cat <<'EOF'
+Usage: procenv [OPTIONS] <target> [ENV_PREFIX]
+
+Options:
+  -u, --user       Systemd user service
+  -s, --system     Systemd system service
+  -p, --process    Process name or command pattern (default)
+      --pid        Direct process ID
+      --sudo       Read environment using sudo
+  -h, --help       Show this help
+
+Examples:
+  procenv --user llama-server
+  procenv --user llama-server GGML_
+  procenv --system sshd PATH
+  procenv --process python HOME
+  procenv --pid 1234
+  procenv --sudo --system nginx
+EOF
+                return 0
+                ;;
+            -*)
+                echo "Unknown option: $1" >&2
+                return 1
+                ;;
+            *)
+                if [[ -z "$target" ]]; then
+                    target="$1"
+                elif [[ -z "$filter" ]]; then
+                    filter="$1"
+                else
+                    echo "Unexpected argument: $1" >&2
+                    return 1
+                fi
+                ;;
+        esac
+        shift
+    done
+
+    if [[ -z "$target" ]]; then
+        procenv --help
+        return 1
+    fi
+
+    case "$mode" in
+        user|system)
+            pid=$(systemctl "--$mode" show \
+                "$target" -p MainPID --value) || return 1
+
+            if [[ "$pid" =~ ^[1-9][0-9]*$ ]]; then
+                pids+=("$pid")
+            fi
+            ;;
+        process)
+            mapfile -t pids < <(pgrep -f -- "$target")
+            ;;
+        pid)
+            if [[ ! "$target" =~ ^[1-9][0-9]*$ ]]; then
+                echo "Invalid PID: $target" >&2
+                return 1
+            fi
+            pids+=("$target")
+            ;;
+    esac
+
+    if [[ ${#pids[@]} -eq 0 ]]; then
+        echo "No running processes found: $target" >&2
+        return 1
+    fi
+
+    local status=0
+
+    for pid in "${pids[@]}"; do
+        if [[ ! -d "/proc/$pid" ]]; then
+            echo "Process $pid no longer exists" >&2
+            status=1
+            continue
+        fi
+
+        if ! env_data=$(
+            set -o pipefail
+            "${reader[@]}" "/proc/$pid/environ" |
+                tr '\0' '\n'
+        ); then
+            echo "Cannot read environment for PID $pid" >&2
+            status=1
+            continue
+        fi
+
+        printf '\n=== PID: %s | %s ===\n' \
+            "$pid" "$(ps -p "$pid" -o comm=)"
+
+        if [[ -n "$filter" ]]; then
+            printf '%s\n' "$env_data" |
+                awk -v prefix="$filter" \
+                    'index($0, prefix) == 1' |
+                sort
+        else
+            printf '%s\n' "$env_data" | sort
+        fi
+    done
+
+    return "$status"
+}
+
 # ex: ts=4 sw=4 et filetype=sh
