@@ -517,4 +517,42 @@ EOF
     return "$status"
 }
 
+audio-restart() {
+    local physical_source="alsa_input.usb-C-Media_Electronics_Inc._USB_PnP_Sound_Device-00.pro-input-0"
+    local echo_source="echo_cancel_source"
+    local amplified_source="mic_amplifier_source"
+    local echo_sink="echo_cancel_sink"
+    local source
+
+    systemctl --user restart \
+        pipewire pipewire-pulse wireplumber || return 1
+
+    # Wait for PipeWire and WirePlumber to register devices.
+    for ((i = 0; i < 50; i++)); do
+        if pactl get-source-volume "$physical_source" &>/dev/null &&
+           pactl get-source-volume "$echo_source" &>/dev/null &&
+           pactl get-source-volume "$amplified_source" &>/dev/null &&
+           pactl get-sink-volume "$echo_sink" &>/dev/null; then
+            break
+        fi
+
+        sleep 0.2
+    done
+
+    for source in \
+        "$physical_source" \
+        "$echo_source" \
+        "$amplified_source"; do
+
+        pactl set-source-volume "$source" 100% || return 1
+    done
+
+    pactl set-default-source "$amplified_source" || return 1
+    pactl set-default-sink "$echo_sink" || return 1
+
+    echo "Audio pipeline configured successfully."
+
+    wpctl status
+}
+
 # ex: ts=4 sw=4 et filetype=sh
