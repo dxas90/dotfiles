@@ -37,5 +37,8 @@ dot_config/private_baloofilerc
 .ssh/config.d/.dell.txt
 GLOSSARY.md
 docs/
-
+{{ if ne .chezmoi.hostname "daniel-ms7c37" }}
+.config/pipewire/pipewire.conf.d/90-echo-cancel.conf
+.config/pipewire/pipewire.conf.d/91-mic-amplifier.conf
+{{ end }}
 # ex: ts=4 sw=4 et filetype=plaintext

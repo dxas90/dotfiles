@@ -522,22 +522,28 @@ audio-restart() {
     local echo_source="echo_cancel_source"
     local amplified_source="mic_amplifier_source"
     local echo_sink="echo_cancel_sink"
-    local source
+    local source i
+    local ready=0
 
     systemctl --user restart \
         pipewire pipewire-pulse wireplumber || return 1
 
-    # Wait for PipeWire and WirePlumber to register devices.
     for ((i = 0; i < 50; i++)); do
         if pactl get-source-volume "$physical_source" &>/dev/null &&
            pactl get-source-volume "$echo_source" &>/dev/null &&
            pactl get-source-volume "$amplified_source" &>/dev/null &&
            pactl get-sink-volume "$echo_sink" &>/dev/null; then
+            ready=1
             break
         fi
 
         sleep 0.2
     done
+
+    if (( ! ready )); then
+        echo "Error: audio pipeline discovery timed out." >&2
+        return 1
+    fi
 
     for source in \
         "$physical_source" \
@@ -553,6 +559,39 @@ audio-restart() {
     echo "Audio pipeline configured successfully."
 
     wpctl status
+}
+
+audio-test() {
+    local duration="${1:-15}"
+    local target="${2:-mic_amplifier_source}"
+    local file
+
+    file="$(mktemp --suffix=.wav)" || return 1
+
+    echo "Recording ${duration}s from ${target}..."
+
+    timeout --signal=INT "${duration}s" pw-record \
+        --target="$target" \
+        --rate=16000 \
+        --channels=1 \
+        --format=s16 \
+        "$file"
+
+    if [[ ! -s "$file" ]]; then
+        echo "Error: recording failed." >&2
+        rm -f "$file"
+        return 1
+    fi
+
+    ffmpeg -hide_banner \
+        -i "$file" \
+        -af astats=metadata=0:reset=0 \
+        -f null - 2>&1 |
+        grep -E 'Peak level dB|RMS level dB|Noise floor dB|Flat factor' |
+        sort -u
+
+    echo
+    echo "Recording saved to: $file"
 }
 
 # ex: ts=4 sw=4 et filetype=sh
