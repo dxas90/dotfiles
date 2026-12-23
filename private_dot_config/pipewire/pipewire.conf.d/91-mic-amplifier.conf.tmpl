@@ -16,6 +16,32 @@ context.modules = [
                             "Add" = 0.0
                         }
                     }
+                    {
+                        type = ladspa
+                        name = limiter
+                        plugin = fast_lookahead_limiter_1913
+                        label = fastLookaheadLimiter
+                        control = {
+                            "Input gain (dB)" = 0.0
+                            "Limit (dB)" = -3.0
+                            "Release time (s)" = 0.15
+                        }
+                    }
+                ]
+
+                links = [
+                    {
+                        output = "amplifier:Out"
+                        input = "limiter:Input 1"
+                    }
+                ]
+
+                inputs = [
+                    "amplifier:In"
+                ]
+
+                outputs = [
+                    "limiter:Output 1"
                 ]
             }
 

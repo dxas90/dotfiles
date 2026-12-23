@@ -564,29 +564,57 @@ audio-restart() {
 audio-test() {
     local duration="${1:-15}"
     local target="${2:-mic_amplifier_source}"
-    local file
+    local file rc=0 stats
+
+    if ! [[ "$duration" =~ ^[1-9][0-9]*$ ]]; then
+        echo "Error: duration must be a positive integer." >&2
+        return 1
+    fi
+
+    if ! pactl get-source-volume "$target" &>/dev/null; then
+        echo "Error: source '$target' is unavailable." >&2
+        return 1
+    fi
 
     file="$(mktemp --suffix=.wav)" || return 1
 
     echo "Recording ${duration}s from ${target}..."
 
-    timeout --signal=INT "${duration}s" pw-record \
+    timeout --signal=INT --kill-after=5s "${duration}s" \
+        pw-record \
         --target="$target" \
         --rate=16000 \
         --channels=1 \
         --format=s16 \
-        "$file"
+        "$file" || rc=$?
 
-    if [[ ! -s "$file" ]]; then
-        echo "Error: recording failed." >&2
+    case "$rc" in
+        0|124)
+            ;;
+        *)
+            echo "Error: recording failed (exit $rc)." >&2
+            rm -f "$file"
+            return 1
+            ;;
+    esac
+
+    if ! stats="$(ffmpeg -hide_banner \
+        -i "$file" \
+        -af astats=metadata=0:reset=0 \
+        -f null - 2>&1)"; then
+        echo "Error: audio analysis failed." >&2
+        printf '%s\n' "$stats" >&2
         rm -f "$file"
         return 1
     fi
 
-    ffmpeg -hide_banner \
-        -i "$file" \
-        -af astats=metadata=0:reset=0 \
-        -f null - 2>&1 |
+    if ! grep -Eq 'Number of samples: [1-9][0-9]*' <<< "$stats"; then
+        echo "Error: recording contains no audio samples." >&2
+        rm -f "$file"
+        return 1
+    fi
+
+    printf '%s\n' "$stats" |
         grep -E 'Peak level dB|RMS level dB|Noise floor dB|Flat factor' |
         sort -u
 
