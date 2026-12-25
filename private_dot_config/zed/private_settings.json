@@ -13,7 +13,7 @@
         "api_url": "http://localhost:8080/v1",
         "available_models": [
           {
-            "name": "Qwen4-35B-A3B",
+            "name": "ChosenOne",
             "max_tokens": 200000,
             "max_output_tokens": 32000,
             "max_completion_tokens": 200000,
@@ -51,7 +51,7 @@
     },
     "commit_message_model": {
       "provider": "llama.cpp",
-      "model": "Qwen4-35B-A3B",
+      "model": "ChosenOne",
       "enable_thinking": false
     },
     "commit_message_instructions": "Follow the repository's git commit.template if configured; otherwise, use a commit subject of no more than 50 characters in imperative mood, capitalized and without a trailing period, followed by a blank line and a body explaining why the change is needed (not how), keeping lines within 72 characters and including relevant references or links when applicable.",
@@ -64,7 +64,7 @@
     },
     "default_model": {
       "provider": "llama.cpp",
-      "model": "Qwen4-35B-A3B",
+      "model": "ChosenOne",
       "enable_thinking": false
     },
     "dock": "right",
@@ -79,7 +79,7 @@
   },
   "edit_predictions": {
     "open_ai_compatible_api": {
-      "model": "Qwen4-35B-A3B",
+      "model": "ChosenOne",
       "api_url": "http://localhost:8080/v1/completions"
     },
     "provider": "open_ai_compatible_api"
@@ -103,7 +103,7 @@
   "agent_servers": {
     "musketeers": {
       "default_config_options": {
-        "model": "custom:llama:Qwen4-35B-A3B"
+        "model": "custom:llama:ChosenOne"
       },
       "type": "custom",
       "command": "hermes",
