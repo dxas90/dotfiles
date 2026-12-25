@@ -1,0 +1,26 @@
+browser:
+  clients: {}
+accounts:
+- name: default
+  email: {{ .bitwarden.email | toJson }}
+  ssoId: null
+  baseUrl: {{ .bitwarden.url | toJson }}
+  identityUrl: null
+  uiUrl: {{ .bitwarden.url | toJson }}
+  notificationsUrl: null
+  clientCertPath: null
+  unlock:
+    policy: on-demand
+primaryAccount: default
+agent:
+  syncInterval: 3600
+  lockTimeout: 3600
+pinentry:
+  command: pinentry
+  timeout: 300
+tui:
+  lockTimeout: 0
+hide:
+  archived: true
+  trashed: true
+clipboard: auto

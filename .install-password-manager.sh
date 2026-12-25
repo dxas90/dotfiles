@@ -33,7 +33,7 @@ function install_password_manager_macos() {
 function install_password_manager_backup_linux() {
   type rbw >/dev/null 2>&1 && return
   mkdir -p "${USER_BIN_DIR}"
-  curl -sSLo rbw.tar.gz "https://github.com/doy/rbw/releases/download/${RBW_VERSION}/rbw_${RBW_VERSION}_linux_amd64.tar.gz"
+  curl -sSLo rbw.tar.gz "https://github.com/dxas90/rbw/releases/download/${RBW_VERSION}/rbw_${RBW_VERSION}_linux_amd64.tar.gz"
   tar xzf rbw.tar.gz
   install -m 0755 rbw "${USER_BIN_DIR}/rbw"
   install -m 0755 rbw-agent "${USER_BIN_DIR}/rbw-agent"
@@ -54,7 +54,7 @@ function install_or_update_rust() {
 function install_password_manager_backup_macos() {
   type rbw >/dev/null 2>&1 && return
   mkdir -p "${USER_BIN_DIR}"
-  git clone --depth=1 https://github.com/doy/rbw.git
+  git clone --depth=1 https://github.com/dxas90/rbw.git
   cd rbw
   cargo build --release
   install -m 0755 target/release/rbw "${USER_BIN_DIR}/rbw"

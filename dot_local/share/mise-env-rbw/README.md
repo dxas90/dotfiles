@@ -1,6 +1,6 @@
 # mise-env-rbw
 
-Native mise environment plugin for Bitwarden / Vaultwarden via [rbw](https://github.com/doy/rbw). No Vault integration or additional Lua dependencies.
+Native mise environment plugin for Bitwarden / Vaultwarden via [rbw](https://github.com/dxas90/rbw). No Vault integration or additional Lua dependencies.
 
 ## Requirements
 

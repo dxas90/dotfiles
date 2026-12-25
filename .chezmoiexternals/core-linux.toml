@@ -29,13 +29,13 @@
 [".local/bin/rbw"]
   type = "archive-file"
   refreshPeriod = "168h"
-  url = '{{ gitHubLatestReleaseAssetURL "doy/rbw" (printf "rbw_*_%s_%s*" .chezmoi.os .chezmoi.arch) }}'
+  url = '{{ gitHubLatestReleaseAssetURL "dxas90/rbw" (printf "rbw_*_%s_%s*" .chezmoi.os .chezmoi.arch) }}'
   path = "rbw"
   executable = true
 [".local/bin/rbw-agent"]
   type = "archive-file"
   refreshPeriod = "168h"
-  url = '{{ gitHubLatestReleaseAssetURL "doy/rbw" (printf "rbw_*_%s_%s*" .chezmoi.os .chezmoi.arch) }}'
+  url = '{{ gitHubLatestReleaseAssetURL "dxas90/rbw" (printf "rbw_*_%s_%s*" .chezmoi.os .chezmoi.arch) }}'
   path = "rbw-agent"
   executable = true
 {{ end -}}
