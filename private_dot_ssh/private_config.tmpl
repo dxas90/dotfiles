@@ -1,3 +1,7 @@
+# Include additional configurations ussually specific settings for different environments or tools
+Include config.d/*
+Include ~/.config/colima/ssh_config
+
 Match tagged aws-ssm
   ProxyCommand       aws ssm start-session --target %h --document-name AWS-StartSSHSession --parameters portNumber=%p
 
@@ -26,14 +30,8 @@ Host *
   IdentityAgent {{ env "XDG_RUNTIME_DIR" }}/ssh-agent.socket              # Specify custom SSH agent socket for authentication
 {{- end }}
   IdentityFile ~/.ssh/id_ed25519                             # ED25519 key (recommended for modern systems)
-  IdentityFile ~/.ssh/id_rsa                                 # RSA key
-  IdentityFile ~/.ssh/id_ecdsa                               # ECDSA key
   IdentityFile ~/.ssh/automation                             # Custom key for automation (ED25519)
   IdentityFile ~/.ssh/automation-2027                        # Custom key for automation (ED25519) rotated in 2027
-
-# Include additional configurations
-Include config.d/*
-Include ~/.config/colima/ssh_config
 
 # Tor hidden services
 Host *.onion
